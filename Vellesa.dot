@@ -1,0 +1,549 @@
+digraph FelicidadSA_ER_Diagram {
+    layout=neato;
+    splines=spline;
+    overlap=scale;
+    nodesep=0.6;
+    ranksep=0.8;
+    edge [fontsize=8, color=gray60, penwidth=1.5, len=0.9];
+    node [fontsize=10, style=filled, shape=box, penwidth=2, margin=0.1];
+    start="regular";
+
+    // ====================================
+    // 1. ENTIDADES FUERTES (40)
+    // ====================================
+    categorias [label="categorias", fillcolor="#3498DB", color="#2980B9"];
+    marcas [label="marcas", fillcolor="#1ABC9C", color="#16A085"];
+    proveedores [label="proveedores", fillcolor="#E74C3C", color="#C0392B"];
+    atributos [label="atributos", fillcolor="#9B59B6", color="#8E44AD"];
+    atributo_valores [label="atributo_valores", fillcolor="#F1C40F", color="#F39C12"];
+    productos [label="productos", fillcolor="#E67E22", color="#D35400", width=1.3];
+    galeria_producto [label="galeria_producto", fillcolor="#2ECC71", color="#27AE60"];
+    variantes_producto [label="variantes_producto", fillcolor="#8E44AD", color="#7D3C98"];
+    variante_valor_atributo [label="variante_valor_atributo", fillcolor="#3498DB", color="#2980B9"];
+    usuarios [label="usuarios", fillcolor="#5DADE2", color="#3498DB"];
+    empleados [label="empleados", fillcolor="#16A085", color="#138D75"];
+    clientes [label="clientes", fillcolor="#F39C12", color="#E67E22"];
+    direcciones_cliente [label="direcciones_cliente", fillcolor="#9B59B6", color="#8E44AD"];
+    contactos [label="contactos", fillcolor="#2ECC71", color="#27AE60"];
+    almacenes [label="almacenes", fillcolor="#E74C3C", color="#C0392B"];
+    stock_inventario [label="stock_inventario", fillcolor="#1ABC9C", color="#16A085"];
+    movimientos_inventario [label="movimientos_inventario", fillcolor="#F1C40F", color="#F39C12"];
+    promociones [label="promociones", fillcolor="#8E44AD", color="#7D3C98"];
+    promocion_condiciones [label="promocion_condiciones", fillcolor="#3498DB", color="#2980B9"];
+    promocion_productos [label="promocion_productos", fillcolor="#5DADE2", color="#3498DB"];
+    cupones_usados_log [label="cupones_usados_log", fillcolor="#16A085", color="#138D75"];
+    pedidos [label="pedidos", fillcolor="#E67E22", color="#D35400", width=1.3];
+    detalle_pedido [label="detalle_pedido", fillcolor="#F39C12", color="#E67E22"];
+    metodos_pago [label="metodos_pago", fillcolor="#9B59B6", color="#8E44AD"];
+    pagos [label="pagos", fillcolor="#2ECC71", color="#27AE60"];
+    envios [label="envios", fillcolor="#E74C3C", color="#C0392B"];
+    apartados [label="apartados", fillcolor="#1ABC9C", color="#16A085"];
+    pagos_apartado [label="pagos_apartado", fillcolor="#F1C40F", color="#F39C12"];
+    asesores [label="asesores", fillcolor="#8E44AD", color="#7D3C98"];
+    solicitudes_asesoria [label="solicitudes_asesoria", fillcolor="#3498DB", color="#2980B9"];
+    chat_asesoria [label="chat_asesoria", fillcolor="#5DADE2", color="#3498DB"];
+    resenas [label="resenas", fillcolor="#16A085", color="#138D75"];
+    votos_resena [label="votos_resena", fillcolor="#F39C12", color="#E67E22"];
+    listas_deseos [label="listas_deseos", fillcolor="#9B59B6", color="#8E44AD"];
+    items_lista_deseos [label="items_lista_deseos", fillcolor="#2ECC71", color="#27AE60"];
+    ordenes_de_compra [label="ordenes_de_compra", fillcolor="#E74C3C", color="#C0392B"];
+    detalle_orden_de_compra [label="detalle_orden_de_compra", fillcolor="#1ABC9C", color="#16A085"];
+    gastos_operativos [label="gastos_operativos", fillcolor="#F1C40F", color="#F39C12"];
+    parametros_sistema [label="parametros_sistema", fillcolor="#8E44AD", color="#7D3C98"];
+    producto_compra_estadisticas [label="producto_compra_estadisticas", fillcolor="#3498DB", color="#2980B9"];
+    vistas_producto_log [label="vistas_producto_log", fillcolor="#5DADE2", color="#3498DB"];
+
+    // ====================================
+    // 2. ATRIBUTOS PRINCIPALES (PK y FK importantes)
+    // ====================================
+
+    // categorias
+    cat_id [label=<categoria_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBF5FB"];
+    cat_nombre [label="nombre", shape=oval, fillcolor="#EBF5FB"];
+    cat_slug [label="slug", shape=oval, fillcolor="#EBF5FB"];
+    cat_padre [label="categoria_padre_id", shape=oval, fillcolor="#EBF5FB"];
+    categorias -> {cat_id cat_nombre cat_slug cat_padre};
+
+    // marcas
+    mar_id [label=<marca_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#E8F8F5"];
+    mar_nombre [label="nombre", shape=oval, fillcolor="#E8F8F5"];
+    mar_sitio [label="sitio_web", shape=oval, fillcolor="#E8F8F5"];
+    marcas -> {mar_id mar_nombre mar_sitio};
+
+    // proveedores
+    prov_id [label=<proveedor_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FADBD8"];
+    prov_nombre [label="nombre", shape=oval, fillcolor="#FADBD8"];
+    prov_rfc [label="rfc", shape=oval, fillcolor="#FADBD8"];
+    proveedores -> {prov_id prov_nombre prov_rfc};
+
+    // atributos
+    atr_id [label=<atributo_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBDEF0"];
+    atr_nombre [label="nombre", shape=oval, fillcolor="#EBDEF0"];
+    atr_tipo [label="tipo_valor", shape=oval, fillcolor="#EBDEF0"];
+    atributos -> {atr_id atr_nombre atr_tipo};
+
+    // atributo_valores
+    val_id [label=<valor_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FDFD96"];
+    val_atr_id [label="atributo_id", shape=oval, fillcolor="#FDFD96"];
+    val_valor [label="valor", shape=oval, fillcolor="#FDFD96"];
+    atributo_valores -> {val_id val_atr_id val_valor};
+
+    // productos
+    prod_id [label=<producto_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F5CBA7"];
+    prod_sku [label="sku_base", shape=oval, fillcolor="#F5CBA7"];
+    prod_nombre [label="nombre", shape=oval, fillcolor="#F5CBA7"];
+    prod_marca [label="marca_id", shape=oval, fillcolor="#F5CBA7"];
+    prod_prov [label="proveedor_id", shape=oval, fillcolor="#F5CBA7"];
+    prod_cat [label="categoria_id", shape=oval, fillcolor="#F5CBA7"];
+    productos -> {prod_id prod_sku prod_nombre prod_marca prod_prov prod_cat};
+
+    // galeria_producto
+    gal_id [label=<galeria_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D5F5E3"];
+    gal_prod_id [label="producto_id", shape=oval, fillcolor="#D5F5E3"];
+    gal_imagen [label="imagen_url", shape=oval, fillcolor="#D5F5E3"];
+    galeria_producto -> {gal_id gal_prod_id gal_imagen};
+
+    // variantes_producto
+    var_id [label=<variante_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D6EAF8"];
+    var_prod_id [label="producto_id", shape=oval, fillcolor="#D6EAF8"];
+    var_sku [label="sku_code", shape=oval, fillcolor="#D6EAF8"];
+    var_precio [label="precio_venta", shape=oval, fillcolor="#D6EAF8"];
+    var_barcode [label="barcode", shape=oval, fillcolor="#D6EAF8"];
+    variantes_producto -> {var_id var_prod_id var_sku var_precio var_barcode};
+
+    // variante_valor_atributo
+    vva_id [label=<variante_valor_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBF5FB"];
+    vva_var_id [label="variante_id", shape=oval, fillcolor="#EBF5FB"];
+    vva_val_id [label="valor_id", shape=oval, fillcolor="#EBF5FB"];
+    variante_valor_atributo -> {vva_id vva_var_id vva_val_id};
+
+    // usuarios
+    usr_id [label=<usuario_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D1F2EB"];
+    usr_email [label="email", shape=oval, fillcolor="#D1F2EB"];
+    usr_rol [label="rol", shape=oval, fillcolor="#D1F2EB"];
+    usr_estado [label="estado", shape=oval, fillcolor="#D1F2EB"];
+    usuarios -> {usr_id usr_email usr_rol usr_estado};
+
+    // empleados
+    emp_id [label=<empleado_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#E8F8F5"];
+    emp_usr_id [label="usuario_id", shape=oval, fillcolor="#E8F8F5"];
+    emp_nombre [label="nombre_completo", shape=oval, fillcolor="#E8F8F5"];
+    emp_puesto [label="puesto", shape=oval, fillcolor="#E8F8F5"];
+    empleados -> {emp_id emp_usr_id emp_nombre emp_puesto};
+
+    // clientes
+    cli_id [label=<cliente_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F9E79F"];
+    cli_usr_id [label="usuario_id", shape=oval, fillcolor="#F9E79F"];
+    cli_nombre [label="nombre", shape=oval, fillcolor="#F9E79F"];
+    cli_apellido [label="apellido", shape=oval, fillcolor="#F9E79F"];
+    clientes -> {cli_id cli_usr_id cli_nombre cli_apellido};
+
+    // direcciones_cliente
+    dir_id [label=<direccion_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBDEF0"];
+    dir_cli_id [label="cliente_id", shape=oval, fillcolor="#EBDEF0"];
+    dir_calle [label="calle", shape=oval, fillcolor="#EBDEF0"];
+    dir_ciudad [label="ciudad", shape=oval, fillcolor="#EBDEF0"];
+    direcciones_cliente -> {dir_id dir_cli_id dir_calle dir_ciudad};
+
+    // contactos
+    cont_id [label=<contacto_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D5F5E3"];
+    cont_usr_id [label="usuario_id", shape=oval, fillcolor="#D5F5E3"];
+    cont_cli_id [label="cliente_id", shape=oval, fillcolor="#D5F5E3"];
+    cont_tipo [label="tipo_contacto", shape=oval, fillcolor="#D5F5E3"];
+    contactos -> {cont_id cont_usr_id cont_cli_id cont_tipo};
+
+    // almacenes
+    alm_id [label=<almacen_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FADBD8"];
+    alm_nombre [label="nombre", shape=oval, fillcolor="#FADBD8"];
+    alm_tipo [label="tipo", shape=oval, fillcolor="#FADBD8"];
+    almacenes -> {alm_id alm_nombre alm_tipo};
+
+    // stock_inventario
+    stock_id [label=<stock_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#E8F8F5"];
+    stock_var_id [label="variante_id", shape=oval, fillcolor="#E8F8F5"];
+    stock_alm_id [label="almacen_id", shape=oval, fillcolor="#E8F8F5"];
+    stock_cant [label="cantidad_disponible", shape=oval, fillcolor="#E8F8F5"];
+    stock_inventario -> {stock_id stock_var_id stock_alm_id stock_cant};
+
+    // movimientos_inventario
+    mov_id [label=<movimiento_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FDFD96"];
+    mov_var_id [label="variante_id", shape=oval, fillcolor="#FDFD96"];
+    mov_alm_id [label="almacen_id", shape=oval, fillcolor="#FDFD96"];
+    mov_tipo [label="tipo_movimiento", shape=oval, fillcolor="#FDFD96"];
+    movimientos_inventario -> {mov_id mov_var_id mov_alm_id mov_tipo};
+
+    // promociones
+    prom_id [label=<promocion_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBF5FB"];
+    prom_nombre [label="nombre", shape=oval, fillcolor="#EBF5FB"];
+    prom_codigo [label="codigo_cupon", shape=oval, fillcolor="#EBF5FB"];
+    prom_tipo [label="tipo_descuento", shape=oval, fillcolor="#EBF5FB"];
+    promociones -> {prom_id prom_nombre prom_codigo prom_tipo};
+
+    // promocion_condiciones
+    prom_cond_id [label=<condicion_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D6EAF8"];
+    prom_cond_prom_id [label="promocion_id", shape=oval, fillcolor="#D6EAF8"];
+    promocion_condiciones -> {prom_cond_id prom_cond_prom_id};
+
+    // promocion_productos
+    pp_id [label=<promocion_producto_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D1F2EB"];
+    pp_prom_id [label="promocion_id", shape=oval, fillcolor="#D1F2EB"];
+    pp_prod_id [label="producto_id", shape=oval, fillcolor="#D1F2EB"];
+    promocion_productos -> {pp_id pp_prom_id pp_prod_id};
+
+    // cupones_usados_log
+    cupon_log_id [label=<cupon_log_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F9E79F"];
+    cupon_prom_id [label="promocion_id", shape=oval, fillcolor="#F9E79F"];
+    cupon_cli_id [label="cliente_id", shape=oval, fillcolor="#F9E79F"];
+    cupon_ped_id [label="pedido_id", shape=oval, fillcolor="#F9E79F"];
+    cupones_usados_log -> {cupon_log_id cupon_prom_id cupon_cli_id cupon_ped_id};
+
+    // pedidos
+    ped_id [label=<pedido_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F5CBA7"];
+    ped_cli_id [label="cliente_id", shape=oval, fillcolor="#F5CBA7"];
+    ped_total [label="total", shape=oval, fillcolor="#F5CBA7"];
+    ped_estado [label="estado_pedido", shape=oval, fillcolor="#F5CBA7"];
+    pedidos -> {ped_id ped_cli_id ped_total ped_estado};
+
+    // detalle_pedido
+    det_ped_id [label=<detalle_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBDEF0"];
+    det_ped_ped_id [label="pedido_id", shape=oval, fillcolor="#EBDEF0"];
+    det_ped_var_id [label="variante_id", shape=oval, fillcolor="#EBDEF0"];
+    det_ped_cant [label="cantidad", shape=oval, fillcolor="#EBDEF0"];
+    detalle_pedido -> {det_ped_id det_ped_ped_id det_ped_var_id det_ped_cant};
+
+    // metodos_pago
+    mp_id [label=<metodo_pago_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D5F5E3"];
+    mp_codigo [label="codigo", shape=oval, fillcolor="#D5F5E3"];
+    mp_nombre [label="nombre", shape=oval, fillcolor="#D5F5E3"];
+    metodos_pago -> {mp_id mp_codigo mp_nombre};
+
+    // pagos
+    pago_id [label=<pago_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FADBD8"];
+    pago_ped_id [label="pedido_id", shape=oval, fillcolor="#FADBD8"];
+    pago_mp_id [label="metodo_pago_id", shape=oval, fillcolor="#FADBD8"];
+    pago_monto [label="monto", shape=oval, fillcolor="#FADBD8"];
+    pagos -> {pago_id pago_ped_id pago_mp_id pago_monto};
+
+    // envios
+    env_id [label=<envio_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#E8F8F5"];
+    env_ped_id [label="pedido_id", shape=oval, fillcolor="#E8F8F5"];
+    env_guia [label="numero_guia", shape=oval, fillcolor="#E8F8F5"];
+    env_estado [label="estado_envio", shape=oval, fillcolor="#E8F8F5"];
+    envios -> {env_id env_ped_id env_guia env_estado};
+
+    // apartados
+    apart_id [label=<apartado_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FDFD96"];
+    apart_cli_id [label="cliente_id", shape=oval, fillcolor="#FDFD96"];
+    apart_var_id [label="variante_id", shape=oval, fillcolor="#FDFD96"];
+    apart_monto [label="monto_total", shape=oval, fillcolor="#FDFD96"];
+    apartados -> {apart_id apart_cli_id apart_var_id apart_monto};
+
+    // pagos_apartado
+    pago_apart_id [label=<pago_apartado_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBF5FB"];
+    pago_apart_apart_id [label="apartado_id", shape=oval, fillcolor="#EBF5FB"];
+    pago_apart_monto [label="monto_pagado", shape=oval, fillcolor="#EBF5FB"];
+    pagos_apartado -> {pago_apart_id pago_apart_apart_id pago_apart_monto};
+
+    // asesores
+    asesor_id [label=<asesor_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D6EAF8"];
+    asesor_usr_id [label="usuario_id", shape=oval, fillcolor="#D6EAF8"];
+    asesor_nombre [label="nombre", shape=oval, fillcolor="#D6EAF8"];
+    asesores -> {asesor_id asesor_usr_id asesor_nombre};
+
+    // solicitudes_asesoria
+    sol_id [label=<solicitud_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D1F2EB"];
+    sol_cli_id [label="cliente_id", shape=oval, fillcolor="#D1F2EB"];
+    sol_asesor_id [label="asesor_id", shape=oval, fillcolor="#D1F2EB"];
+    solicitudes_asesoria -> {sol_id sol_cli_id sol_asesor_id};
+
+    // chat_asesoria
+    chat_id [label=<mensaje_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F9E79F"];
+    chat_sol_id [label="solicitud_id", shape=oval, fillcolor="#F9E79F"];
+    chat_usr_id [label="remitente_usuario_id", shape=oval, fillcolor="#F9E79F"];
+    chat_asesoria -> {chat_id chat_sol_id chat_usr_id};
+
+    // resenas
+    resena_id [label=<resena_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBDEF0"];
+    resena_cli_id [label="cliente_id", shape=oval, fillcolor="#EBDEF0"];
+    resena_prod_id [label="producto_id", shape=oval, fillcolor="#EBDEF0"];
+    resena_calif [label="calificacion", shape=oval, fillcolor="#EBDEF0"];
+    resenas -> {resena_id resena_cli_id resena_prod_id resena_calif};
+
+    // votos_resena
+    voto_id [label=<voto_resena_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D5F5E3"];
+    voto_resena_id [label="resena_id", shape=oval, fillcolor="#D5F5E3"];
+    voto_cli_id [label="cliente_id", shape=oval, fillcolor="#D5F5E3"];
+    votos_resena -> {voto_id voto_resena_id voto_cli_id};
+
+    // listas_deseos
+    wl_id [label=<lista_deseos_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FADBD8"];
+    wl_cli_id [label="cliente_id", shape=oval, fillcolor="#FADBD8"];
+    wl_nombre [label="nombre_lista", shape=oval, fillcolor="#FADBD8"];
+    listas_deseos -> {wl_id wl_cli_id wl_nombre};
+
+    // items_lista_deseos
+    item_wl_id [label=<item_wl_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#E8F8F5"];
+    item_wl_lista_id [label="lista_deseos_id", shape=oval, fillcolor="#E8F8F5"];
+    item_wl_var_id [label="variante_id", shape=oval, fillcolor="#E8F8F5"];
+    items_lista_deseos -> {item_wl_id item_wl_lista_id item_wl_var_id};
+
+    // ordenes_de_compra
+    oc_id [label=<orden_compra_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#FDFD96"];
+    oc_prov_id [label="proveedor_id", shape=oval, fillcolor="#FDFD96"];
+    oc_numero [label="numero_orden", shape=oval, fillcolor="#FDFD96"];
+    ordenes_de_compra -> {oc_id oc_prov_id oc_numero};
+
+    // detalle_orden_de_compra
+    det_oc_id [label=<detalle_oc_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBF5FB"];
+    det_oc_oc_id [label="orden_compra_id", shape=oval, fillcolor="#EBF5FB"];
+    det_oc_var_id [label="variante_id", shape=oval, fillcolor="#EBF5FB"];
+    detalle_orden_de_compra -> {det_oc_id det_oc_oc_id det_oc_var_id};
+
+    // gastos_operativos
+    gasto_id [label=<gasto_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D6EAF8"];
+    gasto_fecha [label="fecha", shape=oval, fillcolor="#D6EAF8"];
+    gasto_monto [label="monto", shape=oval, fillcolor="#D6EAF8"];
+    gastos_operativos -> {gasto_id gasto_fecha gasto_monto};
+
+    // parametros_sistema
+    param_clave [label=<clave<BR/><I>(PK)</I>>, shape=oval, fillcolor="#D1F2EB"];
+    param_valor [label="valor", shape=oval, fillcolor="#D1F2EB"];
+    parametros_sistema -> {param_clave param_valor};
+
+    // producto_compra_estadisticas
+    pce_var_id [label=<variante_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#F9E79F"];
+    pce_prod_id [label="producto_id", shape=oval, fillcolor="#F9E79F"];
+    pce_total_vendido [label="total_cantidad_vendida", shape=oval, fillcolor="#F9E79F"];
+    producto_compra_estadisticas -> {pce_var_id pce_prod_id pce_total_vendido};
+
+    // vistas_producto_log
+    vista_id [label=<vista_id<BR/><I>(PK)</I>>, shape=oval, fillcolor="#EBDEF0"];
+    vista_cli_id [label="cliente_id", shape=oval, fillcolor="#EBDEF0"];
+    vista_prod_id [label="producto_id", shape=oval, fillcolor="#EBDEF0"];
+    vista_var_id [label="variante_id", shape=oval, fillcolor="#EBDEF0"];
+    vistas_producto_log -> {vista_id vista_cli_id vista_prod_id vista_var_id};
+
+    // ====================================
+    // 3. RELACIONES PRINCIPALES
+    // ====================================
+    rel_cat_padre [label="padre_de", shape=diamond, fillcolor="#ECF0F1"];
+    rel_prod_marca [label="tiene_marca", shape=diamond, fillcolor="#ECF0F1"];
+    rel_prod_prov [label="suministra", shape=diamond, fillcolor="#ECF0F1"];
+    rel_prod_cat [label="pertenece_a", shape=diamond, fillcolor="#ECF0F1"];
+    rel_var_prod [label="es_variante_de", shape=diamond, fillcolor="#ECF0F1"];
+    rel_val_atr [label="tiene_valor", shape=diamond, fillcolor="#ECF0F1"];
+    rel_vva_var [label="tiene_atributo", shape=diamond, fillcolor="#ECF0F1"];
+    rel_vva_val [label="tiene_valor", shape=diamond, fillcolor="#ECF0F1"];
+    rel_emp_usr [label="es_empleado", shape=diamond, fillcolor="#ECF0F1"];
+    rel_cli_usr [label="es_cliente", shape=diamond, fillcolor="#ECF0F1"];
+    rel_dir_cli [label="tiene_dirección", shape=diamond, fillcolor="#ECF0F1"];
+    rel_ped_cli [label="realiza", shape=diamond, fillcolor="#ECF0F1"];
+    rel_det_ped [label="contiene", shape=diamond, fillcolor="#ECF0F1"];
+    rel_det_var [label="incluye", shape=diamond, fillcolor="#ECF0F1"];
+    rel_stock_var [label="almacena", shape=diamond, fillcolor="#ECF0F1"];
+    rel_stock_alm [label="en_almacén", shape=diamond, fillcolor="#ECF0F1"];
+    rel_prom_ped [label="aplica", shape=diamond, fillcolor="#ECF0F1"];
+    rel_gal_prod [label="tiene_galeria", shape=diamond, fillcolor="#ECF0F1"];
+    rel_cont_usr [label="tiene_contacto", shape=diamond, fillcolor="#ECF0F1"];
+    rel_cont_cli [label="tiene_contacto", shape=diamond, fillcolor="#ECF0F1"];
+    rel_mov_var [label="registra_movimiento", shape=diamond, fillcolor="#ECF0F1"];
+    rel_mov_alm [label="en_almacen", shape=diamond, fillcolor="#ECF0F1"];
+    rel_prom_cond [label="tiene_condicion", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pp_prom [label="aplica_a", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pp_prod [label="para_producto", shape=diamond, fillcolor="#ECF0F1"];
+    rel_cupon_prom [label="usa_cupon", shape=diamond, fillcolor="#ECF0F1"];
+    rel_cupon_cli [label="usado_por", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pago_ped [label="paga", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pago_mp [label="con_metodo", shape=diamond, fillcolor="#ECF0F1"];
+    rel_env_ped [label="envia", shape=diamond, fillcolor="#ECF0F1"];
+    rel_apart_cli [label="aparta", shape=diamond, fillcolor="#ECF0F1"];
+    rel_apart_var [label="producto_apartado", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pago_apart [label="paga_apartado", shape=diamond, fillcolor="#ECF0F1"];
+    rel_sol_cli [label="solicita", shape=diamond, fillcolor="#ECF0F1"];
+    rel_sol_asesor [label="atiende", shape=diamond, fillcolor="#ECF0F1"];
+    rel_chat_sol [label="en_solicitud", shape=diamond, fillcolor="#ECF0F1"];
+    rel_chat_usr [label="mensaje_de", shape=diamond, fillcolor="#ECF0F1"];
+    rel_resena_cli [label="escribe", shape=diamond, fillcolor="#ECF0F1"];
+    rel_resena_prod [label="sobre_producto", shape=diamond, fillcolor="#ECF0F1"];
+    rel_voto_resena [label="vota", shape=diamond, fillcolor="#ECF0F1"];
+    rel_voto_cli [label="por_cliente", shape=diamond, fillcolor="#ECF0F1"];
+    rel_wl_cli [label="tiene_lista", shape=diamond, fillcolor="#ECF0F1"];
+    rel_item_wl [label="contiene_item", shape=diamond, fillcolor="#ECF0F1"];
+    rel_item_var [label="producto_en_lista", shape=diamond, fillcolor="#ECF0F1"];
+    rel_oc_prov [label="compra_a", shape=diamond, fillcolor="#ECF0F1"];
+    rel_det_oc [label="detalle_orden", shape=diamond, fillcolor="#ECF0F1"];
+    rel_det_oc_var [label="incluye_variante", shape=diamond, fillcolor="#ECF0F1"];
+    rel_pce_var [label="estadisticas_de", shape=diamond, fillcolor="#ECF0F1"];
+    rel_vista_cli [label="vista_por", shape=diamond, fillcolor="#ECF0F1"];
+    rel_vista_prod [label="vista_producto", shape=diamond, fillcolor="#ECF0F1"];
+
+    // ====================================
+    // 4. CONEXIONES CON CARDINALIDAD
+    // ====================================
+
+    // Relaciones de categorías
+    categorias -> rel_cat_padre [label="1"];
+    rel_cat_padre -> categorias [label="N"];
+
+    // Relaciones de productos
+    productos -> rel_prod_marca [label="N"];
+    rel_prod_marca -> marcas [label="1"];
+    
+    productos -> rel_prod_prov [label="N"];
+    rel_prod_prov -> proveedores [label="1"];
+    
+    productos -> rel_prod_cat [label="N"];
+    rel_prod_cat -> categorias [label="1"];
+
+    // Relaciones de variantes
+    variantes_producto -> rel_var_prod [label="N"];
+    rel_var_prod -> productos [label="1"];
+
+    // Relaciones de atributos y valores
+    atributo_valores -> rel_val_atr [label="N"];
+    rel_val_atr -> atributos [label="1"];
+
+    variante_valor_atributo -> rel_vva_var [label="N"];
+    rel_vva_var -> variantes_producto [label="1"];
+    
+    variante_valor_atributo -> rel_vva_val [label="N"];
+    rel_vva_val -> atributo_valores [label="1"];
+
+    // Relaciones de galería
+    galeria_producto -> rel_gal_prod [label="N"];
+    rel_gal_prod -> productos [label="1"];
+
+    // Relaciones de usuarios/empleados/clientes
+    empleados -> rel_emp_usr [label="1"];
+    rel_emp_usr -> usuarios [label="1"];
+    
+    clientes -> rel_cli_usr [label="1"];
+    rel_cli_usr -> usuarios [label="1"];
+
+    // Relaciones de direcciones y contactos
+    direcciones_cliente -> rel_dir_cli [label="N"];
+    rel_dir_cli -> clientes [label="1"];
+
+    contactos -> rel_cont_usr [label="N"];
+    rel_cont_usr -> usuarios [label="1"];
+    
+    contactos -> rel_cont_cli [label="N"];
+    rel_cont_cli -> clientes [label="1"];
+
+    // Relaciones de inventario
+    stock_inventario -> rel_stock_var [label="N"];
+    rel_stock_var -> variantes_producto [label="1"];
+    
+    stock_inventario -> rel_stock_alm [label="N"];
+    rel_stock_alm -> almacenes [label="1"];
+
+    movimientos_inventario -> rel_mov_var [label="N"];
+    rel_mov_var -> variantes_producto [label="1"];
+    
+    movimientos_inventario -> rel_mov_alm [label="N"];
+    rel_mov_alm -> almacenes [label="1"];
+
+    // Relaciones de promociones
+    promocion_condiciones -> rel_prom_cond [label="N"];
+    rel_prom_cond -> promociones [label="1"];
+
+    promocion_productos -> rel_pp_prom [label="N"];
+    rel_pp_prom -> promociones [label="1"];
+    
+    promocion_productos -> rel_pp_prod [label="N"];
+    rel_pp_prod -> productos [label="1"];
+
+    cupones_usados_log -> rel_cupon_prom [label="N"];
+    rel_cupon_prom -> promociones [label="1"];
+    
+    cupones_usados_log -> rel_cupon_cli [label="N"];
+    rel_cupon_cli -> clientes [label="1"];
+
+    // Relaciones de pedidos
+    pedidos -> rel_ped_cli [label="N"];
+    rel_ped_cli -> clientes [label="1"];
+
+    detalle_pedido -> rel_det_ped [label="N"];
+    rel_det_ped -> pedidos [label="1"];
+    
+    detalle_pedido -> rel_det_var [label="N"];
+    rel_det_var -> variantes_producto [label="1"];
+
+    // Relaciones de pagos
+    pagos -> rel_pago_ped [label="N"];
+    rel_pago_ped -> pedidos [label="1"];
+    
+    pagos -> rel_pago_mp [label="N"];
+    rel_pago_mp -> metodos_pago [label="1"];
+
+    // Relaciones de envíos
+    envios -> rel_env_ped [label="N"];
+    rel_env_ped -> pedidos [label="1"];
+
+    // Relaciones de apartados
+    apartados -> rel_apart_cli [label="N"];
+    rel_apart_cli -> clientes [label="1"];
+    
+    apartados -> rel_apart_var [label="N"];
+    rel_apart_var -> variantes_producto [label="1"];
+
+    pagos_apartado -> rel_pago_apart [label="N"];
+    rel_pago_apart -> apartados [label="1"];
+
+    // Relaciones de asesoría
+    solicitudes_asesoria -> rel_sol_cli [label="N"];
+    rel_sol_cli -> clientes [label="1"];
+    
+    solicitudes_asesoria -> rel_sol_asesor [label="N"];
+    rel_sol_asesor -> asesores [label="1"];
+
+    chat_asesoria -> rel_chat_sol [label="N"];
+    rel_chat_sol -> solicitudes_asesoria [label="1"];
+    
+    chat_asesoria -> rel_chat_usr [label="N"];
+    rel_chat_usr -> usuarios [label="1"];
+
+    // Relaciones de reseñas
+    resenas -> rel_resena_cli [label="N"];
+    rel_resena_cli -> clientes [label="1"];
+    
+    resenas -> rel_resena_prod [label="N"];
+    rel_resena_prod -> productos [label="1"];
+
+    votos_resena -> rel_voto_resena [label="N"];
+    rel_voto_resena -> resenas [label="1"];
+    
+    votos_resena -> rel_voto_cli [label="N"];
+    rel_voto_cli -> clientes [label="1"];
+
+    // Relaciones de listas de deseos
+    listas_deseos -> rel_wl_cli [label="N"];
+    rel_wl_cli -> clientes [label="1"];
+
+    items_lista_deseos -> rel_item_wl [label="N"];
+    rel_item_wl -> listas_deseos [label="1"];
+    
+    items_lista_deseos -> rel_item_var [label="N"];
+    rel_item_var -> variantes_producto [label="1"];
+
+    // Relaciones de órdenes de compra
+    ordenes_de_compra -> rel_oc_prov [label="N"];
+    rel_oc_prov -> proveedores [label="1"];
+
+    detalle_orden_de_compra -> rel_det_oc [label="N"];
+    rel_det_oc -> ordenes_de_compra [label="1"];
+    
+    detalle_orden_de_compra -> rel_det_oc_var [label="N"];
+    rel_det_oc_var -> variantes_producto [label="1"];
+
+    // Relaciones de estadísticas
+    producto_compra_estadisticas -> rel_pce_var [label="1"];
+    rel_pce_var -> variantes_producto [label="1"];
+
+    // Relaciones de vistas
+    vistas_producto_log -> rel_vista_cli [label="N"];
+    rel_vista_cli -> clientes [label="1"];
+    
+    vistas_producto_log -> rel_vista_prod [label="N"];
+    rel_vista_prod -> productos [label="1"];
+}
